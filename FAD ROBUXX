@@ -9,16 +9,16 @@ local Workspace = game:GetService("Workspace")
 
 -- Notifikasi potato
 pcall(function()
-    game:GetService("StarterGui"):SetCore("SendNotification", {
-        Title = "POTATO GRAPHICS",
-        Text = "FADLI MOD",
-        Duration = 10
-    })
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "POTATO GRAPHICS",
+        Text = "FADLI MOD",
+        Duration = 10
+    })
 end)
 
 -- FPS cap
 if setfpscap then
-    setfpscap(48)
+    setfpscap(48)
 end
 
 -- Rendering
@@ -30,97 +30,96 @@ Lighting.GlobalShadows = false
 Lighting.FogEnd = 9e9
 Lighting.ShadowSoftness = 0
 for _,v in pairs(Lighting:GetChildren()) do
-    if v:IsA("PostEffect")
-    or v:IsA("SunRaysEffect")
-    or v:IsA("Atmosphere")
-    or v:IsA("Sky")
-    or v:IsA("Clouds")
-    or v:IsA("BloomEffect")
-    or v:IsA("ColorCorrectionEffect")
-    or v:IsA("DepthOfFieldEffect") then
-        v:Destroy()
-    end
+    if v:IsA("PostEffect")
+    or v:IsA("SunRaysEffect")
+    or v:IsA("Atmosphere")
+    or v:IsA("Sky")
+    or v:IsA("Clouds")
+    or v:IsA("BloomEffect")
+    or v:IsA("ColorCorrectionEffect")
+    or v:IsA("DepthOfFieldEffect") then
+        v:Destroy()
+    end
 end
 
 -- Terrain
 local Terrain = workspace:FindFirstChildOfClass("Terrain")
 if Terrain then
-    Terrain.WaterWaveSize = 0
-    Terrain.WaterWaveSpeed = 0
-    Terrain.WaterReflectance = 0
-    Terrain.WaterTransparency = 1
+    Terrain.WaterWaveSize = 0
+    Terrain.WaterWaveSpeed = 0
+    Terrain.WaterReflectance = 0
+    Terrain.WaterTransparency = 1
 end
 
--- Material
 MaterialService.Use2022Materials = false
 for _,v in pairs(MaterialService:GetChildren()) do
-    v:Destroy()
+    v:Destroy()
 end
 
--- Fungsi destroy potato aman
+-- Fungsi destroy potato
 local function destroyPotato(obj)
-    pcall(function()
-        -- Destroy efek visual
-        if v:IsA("ParticleEmitter")
-        or v:IsA("Trail")
-        or v:IsA("Smoke")
-        or v:IsA("Fire")
-        or v:IsA("Sparkles")
-        or v:IsA("Explosion")
-        or v:IsA("Clothing")
-        or v:IsA("BaseWrap")
-        or v:IsA("Decal")
-        or v:IsA("Texture")
-        or v:IsA("Sky")
-        or v:IsA("Atmosphere")
-        or v:IsA("Clouds")
-        or v:IsA("PointLight")
-        or v:IsA("SpotLight")
-        or v:IsA("SurfaceLight")
-        or v:IsA("PostEffect")
-        or v:IsA("SunRaysEffect")
-        or v:IsA("Shirt")
-        or v:IsA("Pants")
-        or v:IsA("ShirtGraphic")
-        or v:IsA("Hat")
-        or v:IsA("WrapLayer")
-        or v:IsA("Accessory")
-        or v:IsA("MaterialVariant")
-        or v:IsA("HopperBin") then
-            obj:Destroy()
-        end
+    pcall(function()
+        if obj:IsA("ParticleEmitter")
+        or obj:IsA("Trail")
+        or obj:IsA("Smoke")
+        or obj:IsA("Fire")
+        or obj:IsA("Sparkles")
+        or obj:IsA("Explosion")
+        or obj:IsA("Clothing")
+        or obj:IsA("BaseWrap")
+        or obj:IsA("Decal")
+        or obj:IsA("Texture")
+        or obj:IsA("Sky")
+        or obj:IsA("Atmosphere")
+        or obj:IsA("Clouds")
+        or obj:IsA("PointLight")
+        or obj:IsA("SpotLight")
+        or obj:IsA("SurfaceLight")
+        or obj:IsA("PostEffect")
+        or obj:IsA("SunRaysEffect")
+        or obj:IsA("Shirt")
+        or obj:IsA("Pants")
+        or obj:IsA("ShirtGraphic")
+        or obj:IsA("Hat")
+        or obj:IsA("WrapLayer")
+        or obj:IsA("Accessory")
+        or obj:IsA("MaterialVariant")
+        or obj:IsA("HopperBin") then
+            obj:Destroy()
+        end
 
-        -- Optimize mesh/part
-        if obj:IsA("MeshPart") then
-            obj.Material = Enum.Material.Plastic
-            obj.Reflectance = 0
-            obj.Transparency = 0
-            obj.RenderFidelity = Enum.RenderFidelity.Performance
-        end
-        if obj:IsA("BasePart") then
-            obj.Material = Enum.Material.Plastic
-            obj.Reflectance = 0
-            obj.CastShadow = false
-        end
-        if obj:IsA("Model") then
-            obj.LevelOfDetail = 0
-        end
-        if obj:IsA("FaceInstance") then
-            obj.Transparency = 1
-            obj.Shiny = 0
-        end
-    end)
+        if obj:IsA("MeshPart") then
+            obj.Material = Enum.Material.Plastic
+            obj.Reflectance = 0
+            obj.Transparency = 0
+            obj.RenderFidelity = Enum.RenderFidelity.Performance
+        end
+
+        if obj:IsA("BasePart") then
+            obj.Material = Enum.Material.Plastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
+        end
+
+        if obj:IsA("Model") then
+            obj.LevelOfDetail = 0
+        end
+
+        if obj:IsA("FaceInstance") then
+            obj.Transparency = 1
+            obj.Shiny = 0
+        end
+    end)
 end
 
 -- Apply potato ke character
 for _,v in pairs(character:GetDescendants()) do
-    destroyPotato(v)
+    destroyPotato(v)
 end
 
--- Apply potato ke workspace (efek & part saja)
+-- Apply potato ke workspace (skip GUI di PlayerGui)
 for _,v in pairs(Workspace:GetDescendants()) do
-    if not v:IsDescendantOf(player.PlayerGui) then
-        destroyPotato(v)
-    end
+    if not v:IsDescendantOf(player.PlayerGui) then
+        destroyPotato(v)
+    end
 end
-
